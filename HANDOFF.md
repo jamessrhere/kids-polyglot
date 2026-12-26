@@ -10,6 +10,7 @@
 - **Languages (priority order):**
   1. **Latin American Spanish ONLY** (Mexican / Latin American usage). **ZERO Spain Spanish** (never `vosotros`, `coche`, `zumo`, `ordenador`, `vale`).
   2. **Japanese** (everyday + anime-friendly, with Kana, Romaji, and Polite vs. Casual/Anime notes).
+     - **Romaji first, everywhere:** the family doesn't read Japanese script yet. Romaji is the big text, Japanese script is small underneath, English is always visible. In the code, use `phraseHtml()` / `splitDisplay()`; never print a Japanese phrase directly.
   3. **French** (with Spanish → French cognate bridges).
   4. **German** (with English cognate bridges and simple word-order notes).
 - **Method:** Real polyglot techniques — high-frequency chunks, sentence skeletons (slot-swapping), comprehensible input, slow/normal audio shadowing, Spanish→French laddering, per-kid spaced repetition (1, 3, 7, 14 days), and short 5–10 minute daily sessions.
@@ -17,10 +18,10 @@
 
 ---
 
-## 2. Current Snapshot (v3 — Dec 26, 2026)
+## 2. Current Snapshot (v4 — Dec 26, 2026)
 - **Files:** `index.html` (the whole app), `sw.js` (offline copy), `manifest.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`
 - **Built-in content:** 120 phrases (48 ES, 28 JA, 24 FR, 20 DE), 22 parent-kid mini-conversations (9 ES, 6 JA, 4 FR, 3 DE), 24 Sentence Builder frames × 7 slots (168 combinations).
-- **Active features:** Age switcher (`All`, `Age 3`, `Age 5–6`, `Age 8–9`), Today's 5 Min, Age 3 Picture Mode, Age 5–6 Listen & Tap, Age 8–9 Role-Play & Spanish→French Cognate Detective, Sentence Builder, Flashcards with per-kid 1/3/7/14-day SRS, Grok JSON importer + permanent HTML download, offline Home Screen app.
+- **Active features:** Age switcher (`All`, `Age 3`, `Age 5–6`, `Age 8–9`), Today's 5 Min, Age 3 Picture Mode, Age 5–6 Listen & Tap, Age 8–9 Role-Play & Spanish→French Cognate Detective, Sentence Builder, Flashcards with per-kid 1/3/7/14-day SRS, Grok JSON importer + permanent HTML download, offline Home Screen app, Romaji-first Japanese.
 
 ---
 
@@ -34,7 +35,15 @@
 ## 4. Notes: Claude → Grok
 *(Claude: summarize what you just changed/fixed, any schema changes, and what new word/conversation packs or ideas Dad & Grok should plan next.)*
 
-**v3 (branch `v3-offline-polish`), after reviewing v2**
+**v4 (branch `v4-romaji-first`): Romaji-first Japanese**
+- Every Japanese phrase now shows big Romaji, small Japanese script, then English: Today, Pictures, Listen & Tap, Explore, Build (skeletons, sentence and slot chips), Talks, Role-Play and Flashcards. Audio still reads the Japanese script, so pronunciation is unchanged.
+- All 28 Japanese example sentences had no Romaji. They do now, and search finds them.
+- Notes like `(casual: Oyasumi)` moved from the big text to the small line.
+- **Pack format, one addition (Japanese only):** `"exampleReading"` = Romaji of `example`. The copied prompt asks for it. Keep Japanese script in `phrase`, `example` and conversation `text` (the audio needs it), and Romaji in every `reading`.
+- The importer swaps the two if they arrive reversed, and warns when Romaji is missing.
+- Confirmed by Dad on a real iPhone: audio works once Silent Mode is off. Added that tip to the Guide tab.
+
+**v3 (merged), after reviewing v2**
 
 *Offline*
 - The hosted site now works without internet after one online visit. When online it always loads the newest `index.html`, so **you never need to edit `sw.js` for a content update**.
@@ -60,7 +69,7 @@
 - Progress keys are now `all`, `age3`, `age56`, `age89` (v2 progress is carried over). Each entry is `{ level, nextDue, t }`, where `t` is when it last changed.
 - **The word-pack JSON format has not changed.**
 
-*Not tested:* a real iPhone. Please have Dad check Airplane Mode audio, and "Download Updated HTML" from the Home Screen app (it opens the share sheet there).
+*Still to confirm on the iPhone:* audio in Airplane Mode, and "Download Updated HTML" from the Home Screen app (it opens the share sheet there).
 
 *Ideas for Dad & Grok next*
 1. French and German need the most: more short phrases (1–3 words) for Age 3, and more talks (only 4 FR and 3 DE).
