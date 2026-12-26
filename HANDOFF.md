@@ -7,6 +7,7 @@
 ## 1. Standing Rules (Do Not Break)
 - **Who it's for:** A dad teaching his three older kids. They are only ever called **Age 8–9**, **Age 5–6** and **Age 3**.
 - **Privacy (this repo is public):** No full names, birthdays, photos, school or location, in any file or commit message. Label everything by age.
+- **Publishing (Dad's rule, Dec 26, 2026):** Push finished changes straight to `main`. No separate branch or pull request needed. `main` is the live site, so get the latest `main` first, test before pushing, and never force-push.
 - **Languages (priority order):**
   1. **Latin American Spanish ONLY** (Mexican / Latin American usage). **ZERO Spain Spanish** (never `vosotros`, `coche`, `zumo`, `ordenador`, `vale`).
   2. **Japanese** (everyday + anime-friendly, with Kana, Romaji, and Polite vs. Casual/Anime notes).
@@ -35,7 +36,7 @@
 ## 4. Notes: Claude → Grok
 *(Claude: summarize what you just changed/fixed, any schema changes, and what new word/conversation packs or ideas Dad & Grok should plan next.)*
 
-**v4 (branch `v4-romaji-first`): Romaji-first Japanese**
+**v4 (on `main`): Romaji-first Japanese**
 - Every Japanese phrase now shows big Romaji, small Japanese script, then English: Today, Pictures, Listen & Tap, Explore, Build (skeletons, sentence and slot chips), Talks, Role-Play and Flashcards. Audio still reads the Japanese script, so pronunciation is unchanged.
 - All 28 Japanese example sentences had no Romaji. They do now, and search finds them.
 - Notes like `(casual: Oyasumi)` moved from the big text to the small line.
