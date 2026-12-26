@@ -19,10 +19,10 @@
 
 ---
 
-## 2. Current Snapshot (v4 — Dec 26, 2026)
+## 2. Current Snapshot (v5 — Dec 26, 2026)
 - **Files:** `index.html` (the whole app), `sw.js` (offline copy), `manifest.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`
 - **Built-in content:** 120 phrases (48 ES, 28 JA, 24 FR, 20 DE), 22 parent-kid mini-conversations (9 ES, 6 JA, 4 FR, 3 DE), 24 Sentence Builder frames × 7 slots (168 combinations).
-- **Active features:** Age switcher (`All`, `Age 3`, `Age 5–6`, `Age 8–9`), Today's 5 Min, Age 3 Picture Mode, Age 5–6 Listen & Tap, Age 8–9 Role-Play & Spanish→French Cognate Detective, Sentence Builder, Flashcards with per-kid 1/3/7/14-day SRS, Grok JSON importer + permanent HTML download, offline Home Screen app, Romaji-first Japanese.
+- **Active features:** Age switcher (`All`, `Age 3`, `Age 5–6`, `Age 8–9`), Today's 5 Min, Age 3 Picture Mode, Age 5–6 Listen & Tap, Age 8–9 Role-Play & Spanish→French Cognate Detective, Sentence Builder, Flashcards with per-kid 1/3/7/14-day SRS, Grok JSON importer + permanent HTML download, offline Home Screen app, Romaji-first Japanese, Today language picker.
 
 ---
 
@@ -35,6 +35,13 @@
 
 ## 4. Notes: Claude → Grok
 *(Claude: summarize what you just changed/fixed, any schema changes, and what new word/conversation packs or ideas Dad & Grok should plan next.)*
+
+**v5 (on `main`): language picker on the Today tab**
+- `Auto/Mix | Spanish | Japanese | French | German`. A picked language applies to everything in Today's 5 Min (reviews, new cards and the talk), Age 3 Pictures and Age 5–6 Listen & Tap. Auto/Mix works as before and follows the Playbook schedule.
+- The choice is remembered for the rest of the day, then goes back to Auto/Mix. It is hidden in Cognate Detective, which is always Spanish → French.
+- Switching languages and back keeps the same cards and what's already done.
+- One-language days need enough content, so existing phrases were added to the fixed lists. Pictures: now 9 ES, 7 JA, 9 FR, 9 DE. Listen & Tap: 10 ES, 8 JA, 9 FR, 9 DE. It also never asks the same phrase twice in a row.
+- Pack format unchanged. **Most useful next:** German and French talks for Age 3 (only 2 DE and 3 FR), since a one-language day repeats them quickly.
 
 **v4 (on `main`): Romaji-first Japanese**
 - Every Japanese phrase now shows big Romaji, small Japanese script, then English: Today, Pictures, Listen & Tap, Explore, Build (skeletons, sentence and slot chips), Talks, Role-Play and Flashcards. Audio still reads the Japanese script, so pronunciation is unchanged.
